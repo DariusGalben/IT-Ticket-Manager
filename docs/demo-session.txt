@@ -1,0 +1,68 @@
+Recorded program output (scripted input).
+Input: create one High-priority ticket; set In progress; view ID 1; exit.
+The data path below was a temporary demonstration file.
+
+No saved data yet. Starting with an empty list.
+
+IT TICKET MANAGER
+1. Create ticket
+2. List all tickets
+3. View ticket details
+4. Change ticket status
+5. Filter by status
+6. Filter by priority
+7. Save now
+0. Exit
+
+Choose an option: 
+CREATE TICKET
+Title: Description: 1. Low
+2. Medium
+3. High
+Choose priority: Ticket created with ID: 1
+Saved to: demo/tickets.txt
+
+IT TICKET MANAGER
+1. Create ticket
+2. List all tickets
+3. View ticket details
+4. Change ticket status
+5. Filter by status
+6. Filter by priority
+7. Save now
+0. Exit
+
+Choose an option: Ticket ID: 1. Open
+2. In progress
+3. Resolved
+Choose status: Ticket status updated successfully.
+Saved to: demo/tickets.txt
+
+IT TICKET MANAGER
+1. Create ticket
+2. List all tickets
+3. View ticket details
+4. Change ticket status
+5. Filter by status
+6. Filter by priority
+7. Save now
+0. Exit
+
+Choose an option: Ticket ID: 
+ID: 1
+Title: Internet connection unavailable
+Description: The office computer cannot access the network.
+Priority: High
+Status: In progress
+
+IT TICKET MANAGER
+1. Create ticket
+2. List all tickets
+3. View ticket details
+4. Change ticket status
+5. Filter by status
+6. Filter by priority
+7. Save now
+0. Exit
+
+Choose an option: Goodbye!

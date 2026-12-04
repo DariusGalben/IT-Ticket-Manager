@@ -1,0 +1,9 @@
+build/
+build-*/
+data/
+*.tmp
+*.bak
+*.o
+*.obj
+*.exe
+.vscode/

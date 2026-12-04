@@ -1,0 +1,4 @@
+IT_TICKET_MANAGER 1 4
+1 3 2 "Internet connection unavailable" "The office computer cannot access the network."
+2 1 1 "Printer not working" "Documents remain in the print queue."
+3 2 3 "Application error" "Reinstalled the application and confirmed that it starts."

@@ -1,0 +1,42 @@
+cmake_minimum_required(VERSION 3.20)
+project(ITTicketManager VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(ticket_core src/Ticket.cpp src/TicketManager.cpp)
+target_include_directories(ticket_core PUBLIC include)
+add_executable(ticket-manager src/main.cpp)
+target_link_libraries(ticket-manager PRIVATE ticket_core)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(ticket-tests tests/test_ticket_manager.cpp)
+    target_link_libraries(ticket-tests PRIVATE ticket_core)
+    add_test(NAME ticket-manager-tests COMMAND ticket-tests)
+endif()
+
+foreach(target ticket_core ticket-manager)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endforeach()
+if(BUILD_TESTING)
+    if(MSVC)
+        target_compile_options(ticket-tests PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(ticket-tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endif()
+
+if(BUILD_TESTING)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME ticket-cli-tests
+                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_cli.py
+                         $<TARGET_FILE:ticket-manager>)
+    endif()
+endif()
